@@ -1,0 +1,18 @@
+# Thesis figures in Spanish, with larger text -> OUT_DIR/figures/*_es.png (the English figures are not overwritten).
+# Numbering follows the thesis Results. Run from the repo folder:  source("7_figures/make_figures_es.R")
+source("config/config.R"); source("R/helpers.R"); source("7_figures/figure_functions_es.R")
+step_title("7  Figuras en español")
+d <- load_figure_data()
+failed <- character(0)
+try_fig <- function(name, expr) tryCatch(expr, error = function(e) { message("  [FAILED] ", name, ": ", conditionMessage(e)); failed <<- c(failed, name) })
+
+try_fig("Figura 1",  save_es(fig_composition_es(d),     "Figura1_composicion",          180, 115))
+try_fig("Figura 2",  save_es(fig_pcoa_es(d),            "Figura2_pcoa",                 180, 130))
+try_fig("Figura 3",  save_es(fig_core_heatmap_es(d),    "Figura3_nucleo",               190, 130))
+try_fig("Figura 4",  fig_gains_losses_es(d))
+try_fig("Figura 5",  save_es(fig_decoupling_es(d),      "Figura5_desacople",            130, 115))
+try_fig("Figura 6",  save_es(fig_barriers_es(d),        "Figura6_barreras",             180, 105))
+try_fig("Figura S1", save_es(fig_core_robustness_es(d), "FiguraS1_estabilidad_nucleo",  160, 95))
+try_fig("Figura S2", save_es(fig_nmds3_es(d),           "FiguraS2_nmds",                180, 125))
+try_fig("Figura S3", save_es(fig_phylosymbiosis_es(d),  "FiguraS3_filosimbiosis",       130, 100))
+if (length(failed)) stop("Figuras que fallaron: ", paste(failed, collapse = ", "))
