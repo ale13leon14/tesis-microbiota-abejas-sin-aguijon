@@ -1,6 +1,6 @@
 # Caracterización de la diversidad taxonómica de la microbiota intestinal de abejas sin aguijón
 
-Código de la tesis de licenciatura en Biología de Alejandra León-Donato (Laboratorio de Biomoléculas,
+Código de la tesis de título en Biología de Alejandra León Donato (Laboratorio de Biomoléculas,
 Universidad Peruana de Ciencias Aplicadas, 2026).
 
 La tesis tiene dos componentes, y cada uno tiene su propia carpeta:
